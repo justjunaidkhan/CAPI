@@ -34,7 +34,7 @@ class CAPIEvent(BaseModel):
     gender: str | None = None
     date_of_birth: str | None = None
     city: str | None = None
-    state: str | None = None~
+    state: str | None = None
     zip_code: str | None = None
     country: str | None = None
     
