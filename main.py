@@ -3,11 +3,13 @@ import time
 import requests
 from fastapi import FastAPI, Request
 from pydantic import BaseModel
+from fastapi.responses import PlainTextResponse
 
 app = FastAPI()
 
 PIXEL_ID = "838804619044392"
 ACCESS_TOKEN = "EAAWPtK8Wj1gBQJAU7MnLdbPWudU08okOv4WAayn3U57ZAjQokVPZB8lTzXDDsYjL8wXrVnmP9WG3b5bxZAyELoV1bPJZAUZCjE2A5LQ8624ZBYA4vWnrxEH9AHrl93r4CcfB37DlGG4LJT7X7u9Y2pH1p19srZBsSQnr5Iuh5ew8BUmUFchoGziN1bZAKWrBZCwZDZD"
+VERIFY_TOKEN = "SuperSecret12345"
 
 META_CAPI_URL = f"https://graph.facebook.com/v18.0/{838804619044392}/events"
 
@@ -32,7 +34,7 @@ class CAPIEvent(BaseModel):
     gender: str | None = None
     date_of_birth: str | None = None
     city: str | None = None
-    state: str | None = None
+    state: str | None = None~
     zip_code: str | None = None
     country: str | None = None
     
@@ -49,6 +51,15 @@ class CAPIEvent(BaseModel):
     # Custom data
     custom_data: dict | None = None
 
+@app.get("/webhook")
+async def verify_webhook(request: Request):
+    hub_mode = request.query_params.get("hub.mode")
+    hub_token = request.query_params.get("hub.verify_token")
+    hub_challenge = request.query_params.get("hub.challenge")
+    
+    if hub_mode == "subscribe" and hub_token == VERIFY_TOKEN:
+        return PlainTextResponse(content=hub_challenge)
+    return PlainTextResponse(content="Error, invalid token", status_code=403)
 
 @app.post("/send_capi")
 async def send_to_capi(event: CAPIEvent, request: Request):
