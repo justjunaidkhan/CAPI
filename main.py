@@ -11,7 +11,7 @@ PIXEL_ID = "838804619044392"
 ACCESS_TOKEN = "EAAWPtK8Wj1gBQJAU7MnLdbPWudU08okOv4WAayn3U57ZAjQokVPZB8lTzXDDsYjL8wXrVnmP9WG3b5bxZAyELoV1bPJZAUZCjE2A5LQ8624ZBYA4vWnrxEH9AHrl93r4CcfB37DlGG4LJT7X7u9Y2pH1p19srZBsSQnr5Iuh5ew8BUmUFchoGziN1bZAKWrBZCwZDZD"
 VERIFY_TOKEN = "SuperSecret12345"
 
-META_CAPI_URL = f"https://graph.facebook.com/v18.0/{838804619044392}/events"
+META_CAPI_URL = f"https://graph.facebook.com/v18.0/{PIXEL_ID}/events"
 
 def sha256_hash(value: str):
     if not value:
